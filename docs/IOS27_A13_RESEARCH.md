@@ -28,6 +28,8 @@ References:
 
 ### Momentarius
 
+A detailed static review of the A13 implementation against the target XNU fingerprint is in [MOMENTARIUS_A13_XNU_13432_AUDIT.md](MOMENTARIUS_A13_XNU_13432_AUDIT.md). It records the code's graphics-memory, instruction-scan, page-table, timeout, and cleanup assumptions, and separates what the exact-build Liter8 kernelcache evidence does and does not establish.
+
 Momentarius is an A12/A13 PPL/SPTM bypass, with a dedicated A13 implementation in the public repository. It is not a standalone jailbreak and does not independently provide the kernel primitives required by Dopamine's exploit flow.
 
 References:
