@@ -38,6 +38,10 @@ No answer should be inferred from broad A12/A13 compatibility statements.
 5. Build a test matrix with exact device, board, OS build, and kernel version.
 6. Keep all device-mutating paths disabled until source review and non-destructive validation are complete.
 
+## Exact XNU 27.0.1 source audit
+
+A static review of the upstream A13 implementation against the target's XNU fingerprint is documented in [MOMENTARIUS_A13_XNU_13432_AUDIT.md](MOMENTARIUS_A13_XNU_13432_AUDIT.md). It identifies fixed graphics-memory and virtual-address assumptions, non-unique instruction-word scanning, page-table format assumptions, an unbounded worker wait, and cleanup/allocation questions. These are review findings, not proof that the code fails on the target; the exact graphics artifact and runtime assumptions remain unverified.
+
 ## Current conclusion
 
 Momentarius is a relevant A13 component for the research effort, but the reviewed public evidence does not prove it is compatible with iOS 27.0.1 on this exact device. Slopamine's announcement indicates an A12/A13 combined research effort, but an internal testing announcement is not a public compatibility guarantee.
