@@ -47,6 +47,10 @@ This repository is based on Dopamine's 3.x line. The current public compatibilit
 Reference:
 - https://github.com/opa334/Dopamine/tree/3.x
 
+## Dopamine source audit
+
+A source-level audit of the current Momentarius A13 integration, including the exact iOS version/build gate and primitive dependencies, is documented in [DOPAMINE_MOMENTARIUS_AUDIT.md](DOPAMINE_MOMENTARIUS_AUDIT.md). The current `3.x` metadata ends at iOS 26.0.1; do not widen it without validating the exact iOS 27.0.1 build and the required KRW provider.
+
 ## Research principles
 
 1. Keep the target device on iOS 27.0.1. Do not recommend updating or restoring as a troubleshooting shortcut.
