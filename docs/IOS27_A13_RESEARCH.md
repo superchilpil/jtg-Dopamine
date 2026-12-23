@@ -8,7 +8,9 @@ Status: research-only branch; no exploit implementation changes.
 - Identifier: iPhone12,1
 - SoC: Apple A13
 - Board: n104ap
-- Reported OS: iOS 27.0.1
+- OS: iOS 27.0.1 (`24A446`)
+- Board: `N104AP` / `n104ap`
+- Kernel: Darwin 27.0.0, XNU `13432.2.10~2`, `RELEASE_ARM64_T8030`
 
 The goal is to investigate whether the public Dopamine architecture can be adapted to a future public iOS 27-compatible exploit chain for A13, while keeping the user's installed OS unchanged.
 
@@ -16,7 +18,7 @@ The goal is to investigate whether the public Dopamine architecture can be adapt
 
 ### Terminus
 
-Terminus has been publicly described as a kernel read/write (KRW) primitive for iOS 27.0–27.2.1. Researcher @0xjohnny publicly stated that iOS 27.0.1 is supported. As of 2026-12-23, the research located an announcement and compatibility statements, but no public source repository or end-user installer suitable for integration.
+Terminus has been publicly described as a kernel read/write (KRW) primitive for iOS 27.0–27.2.1. Researcher @0xjohnny publicly stated that iOS 27.0.1 is supported. As of 2026-12-23, the research located an announcement and compatibility statements, but no public Terminus source repository or end-user installer suitable for integration. A separate project, Xplo8E/Liter8, documents a different `tfp0` implementation tested on this exact iPhone 11 build; it is not Terminus and is not a drop-in Dopamine provider. See [LITER8_TFP0_REFERENCE.md](LITER8_TFP0_REFERENCE.md).
 
 Terminus should therefore be treated as an external, unavailable dependency. Do not invent an API or implement a placeholder that implies compatibility.
 
@@ -67,6 +69,7 @@ A source-level audit of the current Momentarius A13 integration, including the e
 | Momentarius | A12/A13 PPL/SPTM bypass | Public A13 source exists; integration depends on suitable kernel primitives |
 | Slopamine | Combined research chain | Internal testing announcement; no public user release verified |
 | Dopamine 3.x | Jailbreak framework | Useful architectural baseline; existing published compatibility does not include iOS 27.0.1 |
+| Xplo8E/Liter8 `tfp0` reference | Alternate kernel read/write path | Exact `24A446` iPhone 11 runtime result documented, but tethered, macOS-dependent, and based on a custom-boot workflow; not a Terminus adapter |
 
 ## Immediate blockers
 
@@ -74,7 +77,8 @@ A source-level audit of the current Momentarius A13 integration, including the e
 - Determine the precise kernel primitive contract required by the current Dopamine exploit manager.
 - Audit current Momentarius assumptions against the exact iOS 27.0.1 kernel and A13 platform.
 - Establish a reproducible, non-destructive test plan before enabling any device-facing operation.
-- Confirm exact build identifiers and kernel version from the target device before making compatibility claims.
+- Exact target identity is now confirmed: `iPhone12,1`, `n104ap`, iOS `27.0.1` build `24A446`, XNU `13432.2.10~2`, `RELEASE_ARM64_T8030`.
+- Determine whether any public KRW provider can be integrated without the external Liter8 project's custom-boot, restore, and macOS requirements.
 
 ## Non-goals for this branch
 
