@@ -37,6 +37,10 @@ Do not implement these steps until the upstream interface and behavior can be in
 
 Momentarius is not interchangeable with KRW. The research model under investigation is that KRW supplies the kernel memory primitives used by the broader jailbreak flow, while Momentarius supplies an A12/A13 PPL/SPTM bypass. Their responsibilities and required ordering must be verified against released source, not inferred from announcements.
 
+## Distinguish Terminus from the separate tfp0 reference
+
+A public Xplo8E/Liter8 report documents a separate `tfp0` kernel read/write path on an iPhone 11 running the exact target build `24A446` and XNU `13432.2.10~2`. This is not evidence that Terminus source or its API is available. The reported path is integrated into a custom-boot workflow and is not a drop-in runtime provider for Dopamine. See [LITER8_TFP0_REFERENCE.md](LITER8_TFP0_REFERENCE.md).
+
 ## Blocker
 
 No Terminus adapter can be responsibly written from announcement-level information alone. Keep this file as a checklist until an official implementation or API specification is available.
