@@ -116,6 +116,14 @@ The implementation also uses a worker thread that waits for a kernel mapping/PTE
 5. Build a compatibility matrix by exact iOS build and hardware identifier, with upstream-confirmed or independently reproducible evidence.
 6. Only after those items, consider a separately reviewed compatibility change. Never widen the plist range as a stand-in for validation.
 
+## 8. Exact-build KRW evidence from a separate project
+
+A public Xplo8E/Liter8 device-run report identifies the same target combination: iPhone 11 (`iPhone12,1`, `n104ap`), iOS `27.0.1` build `24A446`, XNU `13432.2.10~2`, `RELEASE_ARM64_T8030`. It reports a working `task_for_pid(0)` port and live kernel reads on that build. This establishes that a separate custom-boot `tfp0` route has been demonstrated on the exact target; it does not establish that Terminus is available, that the existing Dopamine primitive interface can consume it, or that Momentarius works against iOS 27.0.1.
+
+The same project's README describes its workflow as tethered and macOS-dependent, with pwn-DFU booting and an erase-restore step for its full setup. It is therefore not a practical route under the current constraints (Windows-only host, no RP2350, preserve the installed OS). It is useful as a technical reference only. The report explicitly leaves SPTM-protected writes unestablished.
+
+Reference: [Xplo8E/Liter8 exact-build tfp0 run](https://github.com/Xplo8E/Liter8/blob/main/docs/runs/IOS_27_24A446_TFP0.md); [project README and workflow requirements](https://github.com/Xplo8E/Liter8).
+
 ## Safety boundary
 
 This branch remains documentation-only. Do not change `DPSupportedRanges`, add iOS 27 build exceptions, compile a modified exploit for device use, or run it on the target as part of this audit. Such changes would bypass the current safety gate without establishing compatibility.
